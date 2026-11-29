@@ -5,18 +5,19 @@
 [ext_resource type="Texture2D" uid="uid://bjl848edh75hh" path="res://Assets/Sprites/Player/Walking.png" id="5_67frc"]
 [ext_resource type="Texture2D" uid="uid://t7j0wn1i8od6" path="res://Assets/Sprites/Player/Falling-Sheet.png" id="7_67frc"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_whtbs"]
-resource_local_to_scene = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_myyqw"]
 shader = ExtResource("2_67frc")
-shader_parameter/main_color = Color(0, 0, 0, 1)
-shader_parameter/main_replace_color = Color(0.4159762, 0.546285, 0.7005478, 1)
-shader_parameter/main_color_threshold = 0.10000000475
+shader_parameter/flash_color = Color(1, 1, 0, 1)
+shader_parameter/activated = false
+shader_parameter/main_color = Color(1, 1, 1, 1)
+shader_parameter/main_replace_color = Color(0.97643846, 0.8323071, 0.88981736, 1)
+shader_parameter/main_color_threshold = 0.0350000016625
 shader_parameter/accent_color = Color(0.6313726, 0.6313726, 0.6313726, 1)
-shader_parameter/accent_replace_color = Color(0.9238923, 0.96362907, 0.75673, 1)
-shader_parameter/accent_color_threshold = 0.10000000475
+shader_parameter/accent_replace_color = Color(0.9882353, 0.7176471, 0.30588236, 1)
+shader_parameter/accent_color_threshold = 0.0350000016625
 shader_parameter/outline_color = Color(0, 0, 0, 1)
 shader_parameter/outline_replace_color = Color(0, 0, 0, 1)
-shader_parameter/outline_color_threshold = 0.10000000475
+shader_parameter/outline_color_threshold = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_20ycf"]
 atlas = ExtResource("5_67frc")
@@ -319,7 +320,7 @@ scale = Vector2(0.55999935, 0.55999935)
 script = ExtResource("1_vmvto")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1564634359]
-material = SubResource("ShaderMaterial_whtbs")
+material = SubResource("ShaderMaterial_myyqw")
 scale = Vector2(2.976194, 2.976194)
 sprite_frames = SubResource("SpriteFrames_0eb53")
 animation = &"Idle"

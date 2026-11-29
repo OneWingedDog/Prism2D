@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b5ij1imqlv6ux"
+path="res://.godot/imported/Building Ambience.wav-b2c235585cea0c1b4d0c876798c30560.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/sound effects/Building Ambience.wav"
+dest_files=["res://.godot/imported/Building Ambience.wav-b2c235585cea0c1b4d0c876798c30560.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

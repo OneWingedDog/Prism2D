@@ -100,14 +100,17 @@ size = Vector2(13, 26)
 
 [node name="Lurker" type="Node2D" unique_id=1723957391]
 scale = Vector2(6.4603167, 6.4603167)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=102258911]
 script = ExtResource("1_dsw8a")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=537691076]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=537691076]
 sprite_frames = SubResource("SpriteFrames_0eb53")
 animation = &"embaressed"
 autoplay = "default"
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=102258911]
+[node name="Timer" type="Timer" parent="CharacterBody2D" unique_id=1494600561]
+wait_time = 2.0
 
 [node name="Leap hitbox" type="CollisionShape2D" parent="CharacterBody2D" unique_id=265047584]
 z_index = 1

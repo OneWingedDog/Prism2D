@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cvvwwuyn8iqdx" path="res://Assets/Sprites/Levels/Junk Shop/Junk shop.png" id="2_fwrl6"]
 [ext_resource type="PackedScene" uid="uid://1n40uo005tr6" path="res://Scenes/tuff_player.tscn" id="3_0mu31"]
 [ext_resource type="Texture2D" uid="uid://bxiaxg4i26dcf" path="res://Assets/Sprites/pill bottle.png" id="4_0mu31"]
+[ext_resource type="PackedScene" uid="uid://d10a7mri1bi4s" path="res://Scenes/JunkShopkeeper.tscn" id="5_fwrl6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m7jo0"]
 texture = ExtResource("1_7sqml")
@@ -602,5 +603,9 @@ scale = Vector2(1.6800001, 1.6800001)
 texture = ExtResource("4_0mu31")
 
 [node name="Tuff player" parent="." unique_id=1752257990 instance=ExtResource("3_0mu31")]
-position = Vector2(-1003, -153)
+position = Vector2(-873, -111)
 scale = Vector2(1.7999994, 1.7999994)
+
+[node name="JunkShopkeeper" parent="." unique_id=425609000 instance=ExtResource("5_fwrl6")]
+position = Vector2(-678, -107)
+scale = Vector2(4.115575, 4.115575)

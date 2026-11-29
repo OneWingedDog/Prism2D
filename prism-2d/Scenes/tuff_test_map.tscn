@@ -10,7 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://cejvkfvhicn66" path="res://Assets/Sprites/Screenshot 2026-07-30 212409.png" id="9_ckamh"]
 [ext_resource type="Script" uid="uid://c1bx4weodx5r8" path="res://Scenes/loading_zone.gd" id="9_v3gx1"]
 [ext_resource type="PackedScene" uid="uid://cwi7junrilm7s" path="res://Scenes/main menu.tscn" id="10_eajvq"]
-[ext_resource type="AudioStream" uid="uid://bv4ftxn58gvph" path="res://Shaders/cave ambience.wav" id="14_eepbe"]
+[ext_resource type="AudioStream" uid="uid://1rj2wl1lbaq1" path="res://Assets/Audio/Music/nowhere .wav" id="12_v3gx1"]
+[ext_resource type="AudioStream" uid="uid://bv4ftxn58gvph" path="res://Assets/Audio/Music/cave ambience (keep this in music).wav" id="14_eepbe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ckamh"]
 texture = ExtResource("5_jwcuc")
@@ -486,7 +487,7 @@ texture = ExtResource("1_4xpso")
 centered = false
 
 [node name="Mid" type="Parallax2D" parent="Background" unique_id=1199413507]
-z_index = -10
+z_index = -9
 scroll_scale = Vector2(0.9, 1)
 repeat_size = Vector2(1920, 1080)
 autoscroll = Vector2(10, 10)
@@ -588,7 +589,7 @@ position = Vector2(-590, -139.99997)
 scale = Vector2(7.140322, 7.140322)
 
 [node name="Tuff player" parent="." unique_id=1752257990 instance=ExtResource("1_3ncjb")]
-position = Vector2(-433, -139)
+position = Vector2(-227, -252)
 scale = Vector2(1.7999994, 1.7999994)
 
 [node name="Screenshot20260730212409" type="Sprite2D" parent="." unique_id=2007918606]
@@ -599,9 +600,20 @@ texture = ExtResource("9_ckamh")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1280660083]
 position = Vector2(22078, -6865)
 stream = ExtResource("14_eepbe")
+pitch_scale = 0.7
 autoplay = true
-max_distance = 19000.0
-attenuation = 0.63728034
+max_distance = 25000.0
+attenuation = 2.2973967
 bus = &"Music"
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=1694000660]
+position = Vector2(9623, -6847)
+stream = ExtResource("12_v3gx1")
+volume_db = -24.186
+pitch_scale = 0.51
+autoplay = true
+max_distance = 10000.0
+attenuation = 3.1383367
+panning_strength = 1.55
 
 [connection signal="body_entered" from="Loading Zone" to="Loading Zone" method="_on_body_entered"]
