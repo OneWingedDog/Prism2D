@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bfraso4yqpgr6" path="res://Scripts/character_body_2d.gd" id="1_vmvto"]
 [ext_resource type="Shader" uid="uid://ct7d0vy6fqa0b" path="res://Shaders/ColorChoser.gdshader" id="2_67frc"]
 [ext_resource type="Texture2D" uid="uid://bjl848edh75hh" path="res://Assets/Sprites/Player/Walking.png" id="5_67frc"]
+[ext_resource type="Texture2D" uid="uid://cd7xxnsgnv63e" path="res://Assets/Sprites/Player/health circle empty.png" id="5_lu8op"]
+[ext_resource type="Texture2D" uid="uid://bnpn2l0767mya" path="res://Assets/Sprites/Player/health circle full.png" id="6_67frc"]
 [ext_resource type="Texture2D" uid="uid://t7j0wn1i8od6" path="res://Assets/Sprites/Player/Falling-Sheet.png" id="7_67frc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_myyqw"]
@@ -313,13 +315,10 @@ height = 132.65321
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dxols"]
 size = Vector2(26.78575, 20)
 
-[node name="Tuff player" type="Node2D" unique_id=1752257990 groups=["Player"]]
-scale = Vector2(0.55999935, 0.55999935)
-
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=234204907 groups=["Player"]]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=234204907 groups=["Player"]]
 script = ExtResource("1_vmvto")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1564634359]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1564634359]
 material = SubResource("ShaderMaterial_myyqw")
 scale = Vector2(2.976194, 2.976194)
 sprite_frames = SubResource("SpriteFrames_0eb53")
@@ -327,34 +326,47 @@ animation = &"Idle"
 autoplay = "Idle"
 frame_progress = 0.99777925
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=961077790]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=961077790]
 position = Vector2(0, 7.1428657)
 scale = Vector2(0.7, 0.7)
 shape = SubResource("CapsuleShape2D_mkrn0")
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=395622131]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=395622131]
 scale = Vector2(3.9600003, 1)
 zoom = Vector2(0.6, 0.6)
 limit_enabled = false
 position_smoothing_speed = 8.0
 
-[node name="Area2D" type="Area2D" parent="CharacterBody2D" unique_id=15294725]
+[node name="Area2D" type="Area2D" parent="." unique_id=15294725]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D" unique_id=244824990]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=244824990]
 position = Vector2(0, 7.142866)
 scale = Vector2(0.7, 0.9142865)
 shape = SubResource("CapsuleShape2D_dxols")
 debug_color = Color(0.75081027, 0.45956635, 5.7756904e-07, 0.41960785)
 
-[node name="Area2D2" type="Area2D" parent="CharacterBody2D" unique_id=1946334934]
+[node name="Area2D2" type="Area2D" parent="." unique_id=1946334934]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D2" unique_id=1054390232]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1054390232]
 position = Vector2(-1.785717, 62.500072)
 scale = Vector2(0.7, 0.7)
 shape = SubResource("RectangleShape2D_dxols")
 debug_color = Color(0.96168846, 1.540184e-06, 0.51167804, 0.41960785)
 
-[connection signal="body_entered" from="CharacterBody2D/Area2D" to="CharacterBody2D" method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="CharacterBody2D/Area2D" to="CharacterBody2D" method="_on_area_2d_body_exited"]
-[connection signal="body_exited" from="CharacterBody2D/Area2D2" to="CharacterBody2D" method="_on_area_2d_2_body_exited"]
-[connection signal="body_shape_entered" from="CharacterBody2D/Area2D2" to="CharacterBody2D" method="_on_area_2d_2_body_shape_entered"]
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=959709655]
+z_index = 100
+offset_left = -1064.0
+offset_top = -600.0
+offset_right = -992.0
+offset_bottom = -528.0
+scale = Vector2(5, 5)
+max_value = 75.0
+fill_mode = 8
+radial_initial_angle = 270.0
+texture_under = ExtResource("5_lu8op")
+texture_progress = ExtResource("6_67frc")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_exited" from="Area2D2" to="." method="_on_area_2d_2_body_exited"]
+[connection signal="body_shape_entered" from="Area2D2" to="." method="_on_area_2d_2_body_shape_entered"]

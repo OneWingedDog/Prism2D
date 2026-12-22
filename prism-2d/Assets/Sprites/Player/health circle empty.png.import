@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhgcpleofnolv"
-path="res://.godot/imported/Tile Player.png-a61277afebe7952a2705afcd998a181a.ctex"
+uid="uid://cd7xxnsgnv63e"
+path="res://.godot/imported/health circle empty.png-775190cc020a09978d6c2a6514f52fd2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Tile Player.png"
-dest_files=["res://.godot/imported/Tile Player.png-a61277afebe7952a2705afcd998a181a.ctex"]
+source_file="res://Assets/Sprites/Player/health circle empty.png"
+dest_files=["res://.godot/imported/health circle empty.png-775190cc020a09978d6c2a6514f52fd2.ctex"]
 
 [params]
 

@@ -10,6 +10,7 @@
 # -onewingd
 
 extends CharacterBody2D
+var health: float = 125
 var speedmax = 12345 #dosent do anything but its funny to leave in
 @onready var speed = 1000
 var airborne: bool = false
@@ -28,12 +29,18 @@ var dir:int = 3
 var predir
 var is_right:bool = false
 var is_left:bool = false
+@export var debug: bool = false
+@onready var health_bar: TextureProgressBar = $HealthBar
 
-enum State {Idle, Walk, Attacking}
+func _ready() -> void:
+	health_bar.max_value = health
+	
+# call this function from other nodes with *your_player_variable*.take_damge(*put damage in WHOLE NUMBERS*)
+# PLAYER.take_damage(20) - onwingd
+func take_damage(amount: int):
+	health -= amount
 
 func get_input():
-	
-
 	
 	if input_direction.x == (1.0) or (-1.0) :
 		oldinpt = input_direction
@@ -47,12 +54,6 @@ func get_input():
 	#counteractingforce = 0
 	
 	input_direction = Input.get_vector("Left", "Right", "ui_text_backspace", "Jump")
-	
-
-
-
-	
-	
 	
 	velocity.x = input_direction.x * (speed * incnum) + counteractingforce
 	
@@ -104,10 +105,14 @@ func get_input():
 		if fallinghard and animated_sprite_2d.animation != "falling":
 			animated_sprite_2d.play_backwards("falling")
 			
+func _process(delta: float) -> void:
+	if debug:
+		if Input.is_action_just_pressed("button that kills you"):
+			health -= 15
+	health_bar.value = health
+			
 func _physics_process(delta):
-	
 	#print(jump)
-
 	
 	if counteractingforce < 0 :
 		counteractingforce = counteractingforce + 100

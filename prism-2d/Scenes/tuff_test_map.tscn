@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://c1bx4weodx5r8" path="res://Scenes/loading_zone.gd" id="9_v3gx1"]
 [ext_resource type="PackedScene" uid="uid://cwi7junrilm7s" path="res://Scenes/main menu.tscn" id="10_eajvq"]
 [ext_resource type="AudioStream" uid="uid://1rj2wl1lbaq1" path="res://Assets/Audio/Music/nowhere .wav" id="12_v3gx1"]
+[ext_resource type="PackedScene" uid="uid://dsdw81u3db3i8" path="res://Scenes/purpler_bullet.tscn" id="13_eajvq"]
 [ext_resource type="AudioStream" uid="uid://bv4ftxn58gvph" path="res://Assets/Audio/Music/cave ambience (keep this in music).wav" id="14_eepbe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ckamh"]
@@ -585,12 +586,11 @@ position = Vector2(-20.122849, -25.076187)
 shape = SubResource("RectangleShape2D_0eb53")
 
 [node name="Lurker" parent="." unique_id=1723957391 instance=ExtResource("8_jwcuc")]
-position = Vector2(-590, -139.99997)
-scale = Vector2(7.140322, 7.140322)
+position = Vector2(298, -398)
 
 [node name="Tuff player" parent="." unique_id=1752257990 instance=ExtResource("1_3ncjb")]
-position = Vector2(-227, -252)
-scale = Vector2(1.7999994, 1.7999994)
+position = Vector2(-661, -196)
+debug = true
 
 [node name="Screenshot20260730212409" type="Sprite2D" parent="." unique_id=2007918606]
 position = Vector2(12182, -1385.0001)
@@ -615,5 +615,8 @@ autoplay = true
 max_distance = 10000.0
 attenuation = 3.1383367
 panning_strength = 1.55
+
+[node name="PurplerBullet" parent="." unique_id=961000361 instance=ExtResource("13_eajvq")]
+position = Vector2(869, -1313)
 
 [connection signal="body_entered" from="Loading Zone" to="Loading Zone" method="_on_body_entered"]

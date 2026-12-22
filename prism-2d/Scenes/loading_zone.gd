@@ -2,7 +2,6 @@ extends Area2D
 
 
 @export var scene_to_load = PackedScene.new()
-
 @export var active: bool = true
 
 

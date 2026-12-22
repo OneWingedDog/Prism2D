@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsy1yuhevyco1"
-path="res://.godot/imported/mini tileset test.png-0b0ebafad72c511850dd6d56bd3748cd.ctex"
+uid="uid://blqdtrjtc6j8b"
+path="res://.godot/imported/Purple bullet disentagrate-Sheet.png-99229cf8f94e9de6264d849fa23d10ad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/mini tileset test.png"
-dest_files=["res://.godot/imported/mini tileset test.png-0b0ebafad72c511850dd6d56bd3748cd.ctex"]
+source_file="res://Assets/Sprites/Purple bullet disentagrate-Sheet.png"
+dest_files=["res://.godot/imported/Purple bullet disentagrate-Sheet.png-99229cf8f94e9de6264d849fa23d10ad.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx2pc71nhstd3"
-path="res://.godot/imported/Danger Tile-Sheet.png-c8b3e7ca965e8893bcc85bbd78126d32.ctex"
+uid="uid://ir25tc8yye0"
+path="res://.godot/imported/Empty Blue Health Bar.png-beef4fb2a937a196346d48fae34045d9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Tile Sprites/Danger Tile-Sheet.png"
-dest_files=["res://.godot/imported/Danger Tile-Sheet.png-c8b3e7ca965e8893bcc85bbd78126d32.ctex"]
+source_file="res://Assets/Sprites/Player/Empty Blue Health Bar.png"
+dest_files=["res://.godot/imported/Empty Blue Health Bar.png-beef4fb2a937a196346d48fae34045d9.ctex"]
 
 [params]
 

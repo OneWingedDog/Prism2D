@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://0ukuseus5udp" path="res://Assets/Sprites/Forest Sheet Pt2.png" id="2_a67es"]
 [ext_resource type="PackedScene" uid="uid://1n40uo005tr6" path="res://Scenes/tuff_player.tscn" id="2_o2p4y"]
 [ext_resource type="AudioStream" uid="uid://bunmg6iuh54ry" path="res://Assets/Audio/Music/Cold Forest.wav" id="4_84nyh"]
+[ext_resource type="PackedScene" uid="uid://lxhifcski33" path="res://Scenes/lurker.tscn" id="5_q854b"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o2p4y"]
 texture = ExtResource("1_80ole")
@@ -789,10 +790,14 @@ tile_set = SubResource("TileSet_0eb53")
 tile_map_data = PackedByteArray("AADp/9j/AAABAAMAAADp/9n/AAABAAQAAAD+/9j/AAADAAMAABD+/9n/AAADAAQAABD//9j/AAADAAMAAAD//9n/AAABAAQAACD3/wAAAQAAAAEAAAD4/wAAAQABAAEAAAD5/wAAAQACAAEAAAD6/wAAAQADAAEAAAD7/wAAAQAEAAEAAAD8/wAAAQAAAAEAAAD9/wAAAQABAAEAAAD+/wAAAQACAAEAAAD//wAAAQAAAAEAAAAAAAAAAQABAAEAAAABAAAAAQACAAEAAAAFAAAAAQAAAAEAABAEAAAAAQAFAAEAAAADAAAAAQAEAAEAAAACAAAAAQADAAEAAAARAAAAAQADAAEAABAQAAAAAQAFAAEAAAAPAAAAAQAEAAEAAAAOAAAAAQADAAEAAAANAAAAAQACAAEAAAAMAAAAAQABAAEAAAAZAAAAAQAEAAEAAAAYAAAAAQADAAEAAAAXAAAAAQACAAEAAAAWAAAAAQABAAEAAAAVAAAAAQAAAAEAAAAUAAAAAQAAAAEAABATAAAAAQABAAEAABASAAAAAQACAAEAABALAAAAAQAAAAEAAAAKAAAAAQABAAEAABAJAAAAAQACAAEAABAIAAAAAQADAAEAABAHAAAAAQAEAAEAABAGAAAAAQAFAAEAABAaAAAAAQAFAAEAAAA=")
 tile_set = SubResource("TileSet_vanes")
 
-[node name="Tuff player" parent="." unique_id=1752257990 instance=ExtResource("2_o2p4y")]
-position = Vector2(-6, -124)
-scale = Vector2(1.5999982, 1.5999982)
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1294400888]
 stream = ExtResource("4_84nyh")
-autoplay = true
+
+[node name="CharacterBody2D" parent="." unique_id=234204907 instance=ExtResource("2_o2p4y")]
+position = Vector2(299, -97)
+
+[node name="Lurker" parent="." unique_id=102258911 instance=ExtResource("5_q854b")]
+position = Vector2(-54, -244)
+
+[node name="Lurker2" parent="." unique_id=1691674807 instance=ExtResource("5_q854b")]
+position = Vector2(1136, -294)

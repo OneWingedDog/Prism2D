@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy4xv1i0srcdi"
-path="res://.godot/imported/Tiles.png-e84e806a7090457317b43bf02f290f99.ctex"
+uid="uid://bnpn2l0767mya"
+path="res://.godot/imported/health circle full.png-54d050d017103d852221fe4ad8b0cb5c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Tiles.png"
-dest_files=["res://.godot/imported/Tiles.png-e84e806a7090457317b43bf02f290f99.ctex"]
+source_file="res://Assets/Sprites/Player/health circle full.png"
+dest_files=["res://.godot/imported/health circle full.png-54d050d017103d852221fe4ad8b0cb5c.ctex"]
 
 [params]
 

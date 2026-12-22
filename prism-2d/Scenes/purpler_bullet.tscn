@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dsdw81u3db3i8"]
+
+[ext_resource type="Script" uid="uid://c6ige7l0ydhkh" path="res://purple_bullet.gd" id="1_1fuca"]
+[ext_resource type="Texture2D" uid="uid://blqdtrjtc6j8b" path="res://Assets/Sprites/Purple bullet disentagrate-Sheet.png" id="2_p42id"]
+[ext_resource type="Texture2D" uid="uid://baxojdd78m0u6" path="res://Assets/Sprites/Regular Purple Bullet.png" id="3_l1lg8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtjp1"]
+atlas = ExtResource("2_p42id")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkykx"]
+atlas = ExtResource("2_p42id")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbw4v"]
+atlas = ExtResource("2_p42id")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aadrl"]
+atlas = ExtResource("2_p42id")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ne6d4"]
+atlas = ExtResource("3_l1lg8")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0eb53"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtjp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xkykx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbw4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aadrl")
+}],
+"loop": 0,
+"name": &"Disentagrate",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ne6d4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0eb53"]
+radius = 7.0
+
+[node name="PurplerBullet" type="Node2D" unique_id=961000361]
+script = ExtResource("1_1fuca")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=821004656]
+scale = Vector2(2.6395872, 2.8901312)
+sprite_frames = SubResource("SpriteFrames_0eb53")
+animation = &"Disentagrate"
+autoplay = "default"
+
+[node name="Collision" type="Area2D" parent="." unique_id=1001646134]
+scale = Vector2(2.6395872, 2.8901312)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision" unique_id=1463233668]
+shape = SubResource("CircleShape2D_0eb53")
+
+[node name="KillTimer" type="Timer" parent="." unique_id=77345906]
+wait_time = 7.0
+
+[connection signal="body_entered" from="Collision" to="." method="_on_collision_body_entered"]
+[connection signal="timeout" from="KillTimer" to="." method="_on_kill_timer_timeout"]
