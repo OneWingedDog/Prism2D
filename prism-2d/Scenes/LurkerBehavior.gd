@@ -16,6 +16,8 @@ var isTeleporting = false
 @export var Bullet = PackedScene.new()
 @onready var bullet_rotator: Area2D = $"BulletSpawns/Bullet Rotator"
 
+# still need to add wait between attacks - onwingd
+
 func _ready() -> void:
 	attack_timer.start()
 	
@@ -30,7 +32,7 @@ func _physics_process(delta: float) -> void:
 func teleport():
 	isTeleporting = true
 	var LocalPLayerLoc = PLAYER.global_position
-	animated_sprite_2d.play("embaressed")
+	animated_sprite_2d.play("Telegraph")
 	await animated_sprite_2d.animation_finished
 	position = LocalPLayerLoc
 	velocity = Vector2(0, 999)
@@ -42,7 +44,6 @@ func _on_attack_timer_timeout() -> void:
 
 func attack():
 	
-	# how godot feels after not even fucking considering making your code work because your capitalized the v in var
 #==============++*+++++++*++++++++++++++++++##+++++++++++++++++++*#****++++++++++++++++++*
 #===============+*+++===+*++++++++++++++++++##+++++++++++++++++++*#****+++++++++++++++++++ \
 #===============+**+====+*+++=======++++++++##+++++++++++++++++++*#****+++++++++++++++++++
@@ -89,18 +90,14 @@ func attack():
 #======**++++++++**#===*###########%@%##%%##%###%##=-#************************************
 #======+==++++++++##===+#######%###@%###%#%###%##%%#-####*********************************
 #+=====*+===++++++**#+*%%##%%%###%%@%%%##%###%###%###***###*******************************
-	# DO NOT DELETE THIS LINE
 	# no clue how to make the bullets spawn in the right position
 	
-	# This function took like two hours (seriously) TO make work and is super fragile
-	
 	var coolArray = [bullet_1,bullet_2,bullet_3,bullet_4,bullet_5]
-	# attack animation
+	animated_sprite_2d.play("attack")
 	for spawners in coolArray:
-		#bullet_rotator.rotation = randf_range(0 , 360)
 		var LocalBullet = Bullet.instantiate()
 		spawners.add_child(LocalBullet)
 		spawners.global_position = position
 		
-	# await attack animation
+	await animated_sprite_2d.animation_finished
 	isTeleporting = false

@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://d10a7mri1bi4s"]
 
-[ext_resource type="Texture2D" uid="uid://bnmvhbvnlfaii" path="res://Assets/Sprites/jill.png" id="1_e84f3"]
-
 [sub_resource type="GDScript" id="GDScript_whi3m"]
 script/source = "extends Node2D
 
@@ -32,90 +30,6 @@ func _on_timer_timeout() -> void:
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vanes"]
 size = Vector2(22.941177, 34.411766)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e84f3"]
-atlas = ExtResource("1_e84f3")
-region = Rect2(54, 0, 18, 33)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y635q"]
-atlas = ExtResource("1_e84f3")
-region = Rect2(72, 0, 18, 33)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7bmtk"]
-atlas = ExtResource("1_e84f3")
-region = Rect2(90, 0, 18, 33)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nv2k6"]
-atlas = ExtResource("1_e84f3")
-region = Rect2(108, 0, 18, 33)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hep45"]
-atlas = ExtResource("1_e84f3")
-region = Rect2(126, 0, 18, 33)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k8gwr"]
-atlas = ExtResource("1_e84f3")
-region = Rect2(144, 0, 18, 33)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q7yx2"]
-atlas = ExtResource("1_e84f3")
-region = Rect2(0, 0, 18, 33)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wglku"]
-atlas = ExtResource("1_e84f3")
-region = Rect2(36, 0, 18, 33)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yjnqf"]
-atlas = ExtResource("1_e84f3")
-region = Rect2(18, 0, 18, 33)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_0eb53"]
-animations = [{
-"frames": [{
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_e84f3")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_y635q")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_7bmtk")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_nv2k6")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_hep45")
-}, {
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_k8gwr")
-}],
-"loop": 0,
-"name": &"adjusting glasses",
-"speed": 10.0
-}, {
-"frames": [],
-"loop": 0,
-"name": &"fall asleep",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 26.0,
-"texture": SubResource("AtlasTexture_q7yx2")
-}, {
-"duration": 1.5,
-"texture": SubResource("AtlasTexture_wglku")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yjnqf")
-}, {
-"duration": 14.0,
-"texture": SubResource("AtlasTexture_q7yx2")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 10.0
-}]
-
 [node name="JunkShopkeeper" type="Node2D" unique_id=425609000]
 script = SubResource("GDScript_whi3m")
 
@@ -129,12 +43,6 @@ shape = SubResource("RectangleShape2D_vanes")
 [node name="Timer" type="Timer" parent="." unique_id=871470278]
 wait_time = 4.04
 autostart = true
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1725526911]
-scale = Vector2(1.5692307, 1.5692308)
-sprite_frames = SubResource("SpriteFrames_0eb53")
-animation = &"idle"
-autoplay = "idle"
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

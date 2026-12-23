@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://lxhifcski33"]
+
+[ext_resource type="Texture2D" uid="uid://bb22x7q032spc" path="res://Assets/Sprites/lurker 2 idle.png" id="1_ajnqr"]
+[ext_resource type="Script" uid="uid://bso6qj7wkr7fc" path="res://Scenes/LurkerBehavior.gd" id="1_dsw8a"]
+[ext_resource type="PackedScene" uid="uid://dsdw81u3db3i8" path="res://Scenes/purpler_bullet.tscn" id="2_cp5px"]
+[ext_resource type="Texture2D" uid="uid://1crdax4qo16q" path="res://Assets/Sprites/Tile Sprites/Normal Attack.png" id="3_ica06"]
+[ext_resource type="Texture2D" uid="uid://bxiaxg4i26dcf" path="res://Assets/Sprites/pill bottle.png" id="4_ll760"]
+[ext_resource type="Texture2D" uid="uid://bf48rv7n5yk1f" path="res://Assets/Sprites/Tile Sprites/Flashing Attack.png" id="4_nc5ye"]
+[ext_resource type="Texture2D" uid="uid://cejvkfvhicn66" path="res://Assets/Sprites/Screenshot 2026-07-30 212409.png" id="5_nc5ye"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fj1jk"]
+atlas = ExtResource("3_ica06")
+region = Rect2(0, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5yn0"]
+atlas = ExtResource("4_nc5ye")
+region = Rect2(0, 0, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jl187"]
+atlas = ExtResource("5_nc5ye")
+region = Rect2(0, 0, 314, 315)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajnqr"]
+atlas = ExtResource("1_ajnqr")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsw8a"]
+atlas = ExtResource("1_ajnqr")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0wgd"]
+atlas = ExtResource("1_ajnqr")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ica06"]
+atlas = ExtResource("1_ajnqr")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nc5ye"]
+atlas = ExtResource("1_ajnqr")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shhge"]
+atlas = ExtResource("1_ajnqr")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hil6f"]
+atlas = ExtResource("1_ajnqr")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cp5px"]
+atlas = ExtResource("1_ajnqr")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ll760"]
+atlas = ExtResource("1_ajnqr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0eb53"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_fj1jk")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_x5yn0")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_fj1jk")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_x5yn0")
+}],
+"loop": 0,
+"name": &"Telegraph",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 7.0,
+"texture": SubResource("AtlasTexture_jl187")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 35.0,
+"texture": SubResource("AtlasTexture_ajnqr")
+}, {
+"duration": 7.0,
+"texture": SubResource("AtlasTexture_dsw8a")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0wgd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ica06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nc5ye")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_shhge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hil6f")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_shhge")
+}],
+"loop": 0,
+"name": &"embaressed",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp5px")
+}],
+"loop": 1,
+"name": &"falling",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ll760")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0eb53"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0eb53"]
+size = Vector2(13, 26)
+
+[node name="Lurker" type="CharacterBody2D" unique_id=102258911]
+script = ExtResource("1_dsw8a")
+Bullet = ExtResource("2_cp5px")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=537691076]
+scale = Vector2(3.200001, 3.200001)
+sprite_frames = SubResource("SpriteFrames_0eb53")
+animation = &"attack"
+autoplay = "default"
+
+[node name="BulletSpawns" type="Node" parent="." unique_id=852127569]
+
+[node name="Bullet Rotator" type="Area2D" parent="BulletSpawns" unique_id=1701681583]
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletSpawns/Bullet Rotator" unique_id=1903537249]
+scale = Vector2(7.0000005, 7.0000005)
+shape = SubResource("CircleShape2D_0eb53")
+
+[node name="Bullet1" type="Node2D" parent="BulletSpawns/Bullet Rotator" unique_id=138780837]
+position = Vector2(2.7975289e-06, -64)
+
+[node name="DEBUG SPRITE" type="Sprite2D" parent="BulletSpawns/Bullet Rotator/Bullet1" unique_id=1714828413]
+visible = false
+rotation = -6.2831855
+texture = ExtResource("4_ll760")
+
+[node name="Bullet2" type="Node2D" parent="BulletSpawns/Bullet Rotator" unique_id=1907807275]
+position = Vector2(64, 2.7975289e-06)
+rotation = -1.5707961
+
+[node name="DEBUG SPRITE" type="Sprite2D" parent="BulletSpawns/Bullet Rotator/Bullet2" unique_id=646968484]
+visible = false
+rotation = -3.1415927
+texture = ExtResource("4_ll760")
+
+[node name="Bullet3" type="Node2D" parent="BulletSpawns/Bullet Rotator" unique_id=1973153799]
+position = Vector2(-2.7975289e-06, 64)
+rotation = 1.5707964
+
+[node name="DEBUG SPRITE" type="Sprite2D" parent="BulletSpawns/Bullet Rotator/Bullet3" unique_id=999849928]
+visible = false
+rotation = -4.712389
+texture = ExtResource("4_ll760")
+
+[node name="Bullet4" type="Node2D" parent="BulletSpawns/Bullet Rotator" unique_id=393493501]
+position = Vector2(48.000004, 40.000008)
+rotation = 0.78539824
+scale = Vector2(0.9999999, 0.9999999)
+
+[node name="DEBUG SPRITE" type="Sprite2D" parent="BulletSpawns/Bullet Rotator/Bullet4" unique_id=1617510399]
+visible = false
+rotation = -4.712389
+texture = ExtResource("4_ll760")
+
+[node name="Bullet5" type="Node2D" parent="BulletSpawns/Bullet Rotator" unique_id=404538858]
+position = Vector2(40, -31.999998)
+rotation = -2.3561947
+
+[node name="DEBUG SPRITE" type="Sprite2D" parent="BulletSpawns/Bullet Rotator/Bullet5" unique_id=1905487250]
+visible = false
+position = Vector2(-2.861023e-06, 11.313709)
+rotation = -3.1415927
+texture = ExtResource("4_ll760")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=73622711]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=405100304]
+position = Vector2(0, 9)
+scale = Vector2(3.200001, 3.200001)
+shape = SubResource("RectangleShape2D_0eb53")
+one_way_collision_direction = Vector2(0, 0)
+
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
