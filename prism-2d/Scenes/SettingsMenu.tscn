@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://di2c2iujkg3mv"]
+
+[ext_resource type="Script" uid="uid://tds6815dld4y" path="res://Settings.gd" id="1_8uw7q"]
+[ext_resource type="AudioStream" uid="uid://1rj2wl1lbaq1" path="res://Assets/Audio/Music/nowhere .wav" id="2_bxjf0"]
+
+[node name="Control" type="Control" unique_id=1765365249]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8uw7q")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2029480174]
+stream = ExtResource("2_bxjf0")
+autoplay = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1571526102]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=305856439]
+layout_mode = 2
+text = "Global Volume"
+
+[node name="GlobalVolume" type="HSlider" parent="VBoxContainer" unique_id=836601284]
+layout_mode = 2
+value = 50.0
+allow_greater = true
+ticks_on_borders = true
+ticks_position = 3
+
+[node name="Resolution" type="OptionButton" parent="VBoxContainer" unique_id=621653313]
+layout_mode = 2
+item_count = 1
+popup/item_0/id = 0

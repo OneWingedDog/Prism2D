@@ -619,4 +619,7 @@ panning_strength = 1.55
 [node name="PurplerBullet" parent="." unique_id=961000361 instance=ExtResource("13_eajvq")]
 position = Vector2(869, -1313)
 
+[node name="Lurker2" parent="." unique_id=102258911 instance=ExtResource("8_jwcuc")]
+position = Vector2(-330, -260)
+
 [connection signal="body_entered" from="Loading Zone" to="Loading Zone" method="_on_body_entered"]

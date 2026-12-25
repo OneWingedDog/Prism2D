@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dxbg1mftt82rf"]
+
+[ext_resource type="Script" uid="uid://cy4i1lpcmckew" path="res://player_bullet.gd" id="1_3m2mg"]
+[ext_resource type="Texture2D" uid="uid://bg0wcg44t6a03" path="res://Assets/Sprites/Regular Yellow Bullet.png" id="2_jskx8"]
+[ext_resource type="Texture2D" uid="uid://blqdtrjtc6j8b" path="res://Assets/Sprites/Purple bullet disentagrate-Sheet.png" id="2_nocgn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1y16f"]
+atlas = ExtResource("2_nocgn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_equnr"]
+atlas = ExtResource("2_nocgn")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wolmx"]
+atlas = ExtResource("2_nocgn")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j136v"]
+atlas = ExtResource("2_nocgn")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nocgn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1y16f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_equnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wolmx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j136v")
+}],
+"loop": 1,
+"name": &"Disentagrate",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jskx8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_67frc"]
+radius = 7.5999994
+
+[node name="PlayerBullet" type="Node2D" unique_id=898015243]
+script = ExtResource("1_3m2mg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1177003919]
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_nocgn")
+animation = &"Disentagrate"
+autoplay = "default"
+frame_progress = 0.1940773
+
+[node name="collision" type="Area2D" parent="." unique_id=1117142675]
+scale = Vector2(2.5, 2.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision" unique_id=672744560]
+shape = SubResource("CircleShape2D_67frc")
+
+[connection signal="area_entered" from="collision" to="." method="_on_collision_area_entered"]
+[connection signal="body_entered" from="collision" to="." method="_on_collision_body_entered"]

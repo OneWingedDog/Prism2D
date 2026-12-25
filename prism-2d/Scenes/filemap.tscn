@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://0ukuseus5udp" path="res://Assets/Sprites/Forest Sheet Pt2.png" id="2_a67es"]
 [ext_resource type="PackedScene" uid="uid://1n40uo005tr6" path="res://Scenes/tuff_player.tscn" id="2_o2p4y"]
 [ext_resource type="AudioStream" uid="uid://bunmg6iuh54ry" path="res://Assets/Audio/Music/Cold Forest.wav" id="4_84nyh"]
-[ext_resource type="PackedScene" uid="uid://lxhifcski33" path="res://Scenes/lurker.tscn" id="5_q854b"]
+[ext_resource type="PackedScene" uid="uid://lxhifcski33" path="res://Scenes/lurker.tscn" id="6_mulyk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o2p4y"]
 texture = ExtResource("1_80ole")
@@ -796,8 +796,11 @@ stream = ExtResource("4_84nyh")
 [node name="CharacterBody2D" parent="." unique_id=234204907 instance=ExtResource("2_o2p4y")]
 position = Vector2(299, -97)
 
-[node name="Lurker" parent="." unique_id=102258911 instance=ExtResource("5_q854b")]
-position = Vector2(-54, -244)
+[node name="Lurker" parent="." unique_id=102258911 instance=ExtResource("6_mulyk")]
+position = Vector2(-345, -101)
 
-[node name="Lurker2" parent="." unique_id=1691674807 instance=ExtResource("5_q854b")]
-position = Vector2(1136, -294)
+[node name="Lurker2" parent="." unique_id=1462752931 instance=ExtResource("6_mulyk")]
+position = Vector2(1452, -252)
+
+[node name="Lurker3" parent="." unique_id=1002589679 instance=ExtResource("6_mulyk")]
+position = Vector2(837, -228)

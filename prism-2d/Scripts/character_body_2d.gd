@@ -41,7 +41,6 @@ func take_damage(amount: int):
 	health -= amount
 
 func get_input():
-	
 	if input_direction.x == (1.0) or (-1.0) :
 		oldinpt = input_direction
 	
@@ -130,10 +129,6 @@ func _physics_process(delta):
 		incnum = incnum + 0.05
 	else:
 		incnum = 1.5
-	
-
-
-	
 	
 	inum = inum + 3
 	

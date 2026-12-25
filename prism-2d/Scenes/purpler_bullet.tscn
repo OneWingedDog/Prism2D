@@ -53,15 +53,14 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0eb53"]
-radius = 7.0
+radius = 5.3151345
 
 [node name="PurplerBullet" type="Node2D" unique_id=961000361]
 script = ExtResource("1_1fuca")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=821004656]
-scale = Vector2(2.6395872, 2.8901312)
+scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_0eb53")
-animation = &"Disentagrate"
 autoplay = "default"
 
 [node name="Collision" type="Area2D" parent="." unique_id=1001646134]

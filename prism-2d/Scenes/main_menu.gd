@@ -1,6 +1,6 @@
 extends Node
 
-var cloose_game_when_it_opens: bool = false
+@export var cloose_game_when_it_opens: bool = false
 
 func close_game():
 	if cloose_game_when_it_opens:

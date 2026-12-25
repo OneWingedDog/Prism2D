@@ -5,16 +5,17 @@ extends CharacterBody2D
 var isTeleporting = false
 @onready var attack_timer: Timer = $AttackTimer
 
-@onready var bullet_1: Node2D = $"BulletSpawns/Bullet Rotator/Bullet1"
-@onready var bullet_2: Node2D = $"BulletSpawns/Bullet Rotator/Bullet2"
-@onready var bullet_3: Node2D = $"BulletSpawns/Bullet Rotator/Bullet3"
-@onready var bullet_4: Node2D = $"BulletSpawns/Bullet Rotator/Bullet4"
-@onready var bullet_5: Node2D = $"BulletSpawns/Bullet Rotator/Bullet5"
+@onready var bullet_1: Node2D = $"Bullet Rotator/Bullet1"
+@onready var bullet_2: Node2D = $"Bullet Rotator/Bullet2"
+@onready var bullet_3: Node2D = $"Bullet Rotator/Bullet3"
+@onready var bullet_4: Node2D = $"Bullet Rotator/Bullet4"
+@onready var bullet_5: Node2D = $"Bullet Rotator/Bullet5"
 
+var health: float = 75.0
 
 @export_group("BulletTypes")
 @export var Bullet = PackedScene.new()
-@onready var bullet_rotator: Area2D = $"BulletSpawns/Bullet Rotator"
+@onready var bullet_rotator: Area2D = $"Bullet Rotator"
 
 # still need to add wait between attacks - onwingd
 
@@ -22,25 +23,31 @@ func _ready() -> void:
 	attack_timer.start()
 	
 func _physics_process(delta: float) -> void:
-	if not isTeleporting and attack_timer.is_stopped():
-		attack_timer.wait_time = randf_range(2, 4.5)
-		attack_timer.start()
-	print(velocity,'lurker')
-	
+	# Uncommenting this makes the lurker unavoidable but it is good to know this
+	#bullet_rotator.rotation = get_angle_to(PLAYER.global_position)
+	if health <= 0:
+		queue_free()
+	print(health)
 	move_and_slide()
+	
 
 func teleport():
 	isTeleporting = true
-	var LocalPLayerLoc = PLAYER.global_position
-	animated_sprite_2d.play("Telegraph")
-	await animated_sprite_2d.animation_finished
-	position = LocalPLayerLoc
-	velocity = Vector2(0, 999)
-	attack()
+	if PLAYER:
+		var LocalPLayerLoc = PLAYER.global_position
+		animated_sprite_2d.play("Telegraph")
+		await animated_sprite_2d.animation_finished
+		position = LocalPLayerLoc
+		velocity = Vector2(0, 999)
+		attack()
+	else:
+		return
 
-	
+
 func _on_attack_timer_timeout() -> void:
 	teleport()
+	attack_timer.wait_time = randf_range(2, 3.5)
+
 
 func attack():
 	
@@ -92,8 +99,10 @@ func attack():
 #+=====*+===++++++**#+*%%##%%%###%%@%%%##%###%###%###***###*******************************
 	# no clue how to make the bullets spawn in the right position
 	
-	var coolArray = [bullet_1,bullet_2,bullet_3,bullet_4,bullet_5]
+	var coolArray = [bullet_1,bullet_3,bullet_4,bullet_5]#bullet_2
+   
 	animated_sprite_2d.play("attack")
+	bullet_rotator.rotation = get_angle_to(PLAYER.global_position)
 	for spawners in coolArray:
 		var LocalBullet = Bullet.instantiate()
 		spawners.add_child(LocalBullet)
@@ -101,3 +110,8 @@ func attack():
 		
 	await animated_sprite_2d.animation_finished
 	isTeleporting = false
+	attack_timer.start()
+	animated_sprite_2d.play("default")
+	
+func enemy_take_damage(amount: int):
+	health -= amount

@@ -2,19 +2,29 @@
 
 [ext_resource type="Script" uid="uid://vbh8jl4b0r2m" path="res://Scenes/main_menu.gd" id="1_hlgxo"]
 [ext_resource type="Texture2D" uid="uid://c5p0rxvb2fho2" path="res://Assets/Sprites/PRISM Logo.png" id="2_slhv3"]
+[ext_resource type="Shader" uid="uid://ba576y8wwoum7" path="res://Shaders/CRT Shader.gdshader" id="3_slhv3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_slhv3"]
+shader = ExtResource("3_slhv3")
+shader_parameter/exposure = 1.0
+shader_parameter/contrast = 1.05
+shader_parameter/saturation = 0.9
+shader_parameter/enable_pixelate = false
+shader_parameter/pixel_factor = 2.0
+shader_parameter/enable_posterize = false
+shader_parameter/color_levels = 8.0
+shader_parameter/dither_strength = 0.35
+shader_parameter/chrom_aberration = 0.35
+shader_parameter/vignette_strength = 1.0
+shader_parameter/grain_strength = 0.2
+shader_parameter/tint_color = Vector3(0.95, 1.03, 0.9)
+shader_parameter/tint_strength = 0.15
+shader_parameter/viewport_size_override = Vector2(0, 0)
 
 [node name="Node" type="Node" unique_id=1099912750]
 script = ExtResource("1_hlgxo")
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=736587416]
-
-[node name="ColorPicker" type="ColorPicker" parent="CanvasLayer2" unique_id=211462306]
-offset_right = 298.0
-offset_bottom = 607.0
-
-[node name="PrismLogo" type="Sprite2D" parent="CanvasLayer2" unique_id=570830260]
+[node name="PrismLogo" type="Sprite2D" parent="." unique_id=570830260]
 position = Vector2(640, 122)
 texture = ExtResource("2_slhv3")
 
@@ -22,10 +32,17 @@ texture = ExtResource("2_slhv3")
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1041134330]
-visible = false
 material = SubResource("ShaderMaterial_slhv3")
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=736587416]
+
+[node name="ColorPicker" type="ColorPicker" parent="CanvasLayer2" unique_id=211462306]
+offset_right = 298.0
+offset_bottom = 607.0
+metadata/_edit_use_anchors_ = true
